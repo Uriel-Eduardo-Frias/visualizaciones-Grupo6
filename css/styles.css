@@ -7,6 +7,8 @@
     --verde-hover: #06593C;
     --verde-hero: #EBF4EE;
     --verde-claro: #EAF4EE;
+    --verde-seccion-suave: #F2F8F4;
+    --verde-seccion-destacada: #EBF4EE;
     --verde-borde: #9CCBB9;
     --verde-grid: #CFE3D9;
     --verde-cabecera-tabla: #EAF1EC;
@@ -350,13 +352,13 @@ legend {
     font-weight: 700;
 }
 
-.chips input:checked + label {
+.chips input:checked+label {
     background: var(--verde-primario);
     border-color: var(--verde-primario);
     color: var(--blanco);
 }
 
-.chips input:focus-visible + label {
+.chips input:focus-visible+label {
     outline: 2px solid var(--verde-primario);
     outline-offset: 2px;
 }
@@ -690,6 +692,25 @@ legend {
     background-color: var(--fondo-alt);
 }
 
+/* Fondos verdes suaves para separar secciones en el home */
+.section-bg-verde-suave {
+    background-color: var(--verde-seccion-suave);
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+}
+
+.section-bg-verde-destacado {
+    background-color: var(--verde-seccion-destacada);
+    border-top: 1px solid rgba(8, 111, 75, 0.12);
+    border-bottom: 1px solid rgba(8, 111, 75, 0.12);
+}
+
+.section-bg-verde-suave .service-card,
+.section-bg-verde-destacado .offices-card,
+.section-bg-verde-destacado .faq-item {
+    background: var(--blanco);
+}
+
 .section-header {
     margin-bottom: 24px;
 }
@@ -800,7 +821,7 @@ legend {
    Carrusel Principal (Por debajo)
    ========================================================================== */
 .carrusel-section {
-    padding: 30px 0 16px;
+    padding: 30px 0 36px;
     background: var(--fondo);
 }
 
@@ -957,7 +978,6 @@ legend {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    margin-bottom: 30px;
 }
 
 .service-card {
@@ -1346,6 +1366,7 @@ legend {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 900px) {
+
     .grid-layout,
     .hero-welcome-grid,
     .offices-layout,
@@ -1386,7 +1407,7 @@ legend {
 
 @media (max-width: 600px) {
     .carrusel-section {
-        padding: 16px 0 10px;
+        padding: 16px 0 22px;
     }
 
     .hero-swiper {
@@ -1548,10 +1569,9 @@ legend {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .actualidad-noticia,
     .actualidad-tema {
         transition: none;
     }
 }
-
-
